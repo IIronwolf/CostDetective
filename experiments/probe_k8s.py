@@ -57,6 +57,20 @@ def probe_kubernetes():
         "deployments": api_client.sanitize_for_serialization(deployment),
     }
 
+    # Verify the required Kubernetes fields.
+    assert response["nodes"]["status"]["capacity"]["cpu"] == "4"
+    assert response["nodes"]["status"]["capacity"]["memory"] == "16Gi"
+
+    assert any(
+        condition["type"] == "Ready" and condition["status"] == "True"
+        for condition in response["nodes"]["status"]["conditions"]
+    )
+
+    assert response["deployments"]["spec"]["replicas"] == 6
+    assert response["deployments"]["status"]["readyReplicas"] == 6
+
+    print("Kubernetes schema verification passed!")
+
     # Save the response.
     output_path = "experiments/raw_k8s_response.json"
 

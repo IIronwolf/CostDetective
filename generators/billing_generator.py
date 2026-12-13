@@ -1,6 +1,6 @@
-
 import csv
 import random
+from pathlib import Path
 from datetime import date, timedelta
 
 
@@ -100,6 +100,33 @@ def apply_scenario_adjustment(
     return round(daily_cost, 2)
 
 
+def validate_generator_inputs(
+    scenario_id: str,
+    start_date: str,
+    num_days: int,
+    seed: int,
+) -> None:
+    """Validate inputs before generating billing records."""
+
+    if scenario_id != "SCN-01":
+        raise ValueError(
+            f"Unsupported scenario: {scenario_id}. "
+            "Currently supported: SCN-01"
+        )
+
+    try:
+        date.fromisoformat(start_date)
+    except ValueError as exc:
+        raise ValueError(
+            "start_date must use YYYY-MM-DD format"
+        ) from exc
+
+    if num_days <= 0:
+        raise ValueError("num_days must be greater than zero")
+
+    if type(seed) is not int:
+        raise TypeError("seed must be an integer")
+
 def generate_billing_data(
     scenario_id: str = "SCN-01",
     start_date: str = DEFAULT_START_DATE,
@@ -108,7 +135,7 @@ def generate_billing_data(
     output_path: str = "data/billing.csv",
 ) -> list[dict]:
     """Generate deterministic synthetic billing data."""
-
+    validate_generator_inputs(scenario_id, start_date, num_days, seed)
     rng = random.Random(seed)
     dates = generate_dates(start_date, num_days)
 
@@ -157,7 +184,10 @@ def generate_billing_data(
         "env_tag",
     ]
 
-    with open(output_path, "w", newline="", encoding="utf-8") as csvfile:
+    output_file = Path(output_path)
+    output_file.parent.mkdir(parents=True, exist_ok=True)
+
+    with output_file.open("w", newline="", encoding="utf-8") as csvfile:
         writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
         writer.writeheader()
         writer.writerows(records)

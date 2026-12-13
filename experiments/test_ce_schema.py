@@ -41,11 +41,25 @@ for day in sample_response["ResultsByTime"]:
 
         env_tag = "prod-us-east-1"
 
-        print({
+        extracted_record = {
             "date": date,
             "service": service,
             "usage_type": usage_type,
             "daily_cost_usd": daily_cost_usd,
             "currency": currency,
-            "env_tag": env_tag
-        })
+            "env_tag": env_tag,
+        }
+
+        expected_record = {
+            "date": "2026-02-01",
+            "service": "EC2",
+            "usage_type": "BoxUsage:m6i.large",
+            "daily_cost_usd": 120.50,
+            "currency": "USD",
+            "env_tag": "prod-us-east-1",
+        }
+
+        assert extracted_record == expected_record
+
+        print("AWS Cost Explorer schema test passed!")
+        print(extracted_record)
