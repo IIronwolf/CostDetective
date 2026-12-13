@@ -1,4 +1,6 @@
-# Week 1 probes import these libraries. They read API schemas installed on
-# your machine. They do not need a paid AWS account or a running cluster.
+# Week 1 probes and synthetic billing data
 boto3>=1.34.0
 kubernetes>=28.1.0
+moto>=5.0.0
+pandas>=2.0.0
+matplotlib>=3.7.0
