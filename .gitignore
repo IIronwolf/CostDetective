@@ -25,12 +25,15 @@ Thumbs.db
 # Local scratch
 *.log
 
-# Generated Terraform files
+# Terraform schema probe (downloaded provider and generated JSON)
+experiments/.probe/
 .terraform/
 *.tfstate
 *.tfstate.*
 crash.log
-experiments/tf_probe/tfplan
 
-# Generated probe outputs
+
 experiments/raw_*.json
+experiments/tf_probe/.terraform/
+experiments/tf_probe/terraform.tfstate*
+experiments/tf_probe/tfplan*
