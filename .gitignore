@@ -10,11 +10,13 @@ env/
 # Secrets and local environment
 .env
 .env.*
+!.env.example
 
 # Test and tool caches
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+.ipynb_checkpoints/
 
 # OS and editor files
 .DS_Store
