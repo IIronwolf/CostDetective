@@ -1,0 +1,301 @@
+date,service,usage_type,daily_cost_usd,currency,env_tag
+2026-02-01,EC2,BoxUsage:m6i.large,101.61,USD,prod-us-east-1
+2026-02-01,Lambda,AWS-Lambda-GB-Second,11.17,USD,prod-us-east-1
+2026-02-01,NAT Gateway,NatGateway-Bytes,19.93,USD,prod-us-east-1
+2026-02-01,RDS,InstanceUsage:db.r6g.large,72.08,USD,prod-us-east-1
+2026-02-01,S3,TimedStorage-ByteHrs,39.95,USD,prod-us-east-1
+2026-02-02,EC2,BoxUsage:m6i.large,115.21,USD,prod-us-east-1
+2026-02-02,Lambda,AWS-Lambda-GB-Second,15.20,USD,prod-us-east-1
+2026-02-02,NAT Gateway,NatGateway-Bytes,24.78,USD,prod-us-east-1
+2026-02-02,RDS,InstanceUsage:db.r6g.large,74.73,USD,prod-us-east-1
+2026-02-02,S3,TimedStorage-ByteHrs,40.05,USD,prod-us-east-1
+2026-02-03,EC2,BoxUsage:m6i.large,120.74,USD,prod-us-east-1
+2026-02-03,Lambda,AWS-Lambda-GB-Second,15.70,USD,prod-us-east-1
+2026-02-03,NAT Gateway,NatGateway-Bytes,25.55,USD,prod-us-east-1
+2026-02-03,RDS,InstanceUsage:db.r6g.large,75.14,USD,prod-us-east-1
+2026-02-03,S3,TimedStorage-ByteHrs,39.70,USD,prod-us-east-1
+2026-02-04,EC2,BoxUsage:m6i.large,116.75,USD,prod-us-east-1
+2026-02-04,Lambda,AWS-Lambda-GB-Second,15.15,USD,prod-us-east-1
+2026-02-04,NAT Gateway,NatGateway-Bytes,26.09,USD,prod-us-east-1
+2026-02-04,RDS,InstanceUsage:db.r6g.large,75.05,USD,prod-us-east-1
+2026-02-04,S3,TimedStorage-ByteHrs,39.96,USD,prod-us-east-1
+2026-02-05,EC2,BoxUsage:m6i.large,121.70,USD,prod-us-east-1
+2026-02-05,Lambda,AWS-Lambda-GB-Second,14.13,USD,prod-us-east-1
+2026-02-05,NAT Gateway,NatGateway-Bytes,24.74,USD,prod-us-east-1
+2026-02-05,RDS,InstanceUsage:db.r6g.large,75.61,USD,prod-us-east-1
+2026-02-05,S3,TimedStorage-ByteHrs,40.35,USD,prod-us-east-1
+2026-02-06,EC2,BoxUsage:m6i.large,119.23,USD,prod-us-east-1
+2026-02-06,Lambda,AWS-Lambda-GB-Second,15.23,USD,prod-us-east-1
+2026-02-06,NAT Gateway,NatGateway-Bytes,25.21,USD,prod-us-east-1
+2026-02-06,RDS,InstanceUsage:db.r6g.large,75.98,USD,prod-us-east-1
+2026-02-06,S3,TimedStorage-ByteHrs,39.55,USD,prod-us-east-1
+2026-02-07,EC2,BoxUsage:m6i.large,103.55,USD,prod-us-east-1
+2026-02-07,Lambda,AWS-Lambda-GB-Second,10.57,USD,prod-us-east-1
+2026-02-07,NAT Gateway,NatGateway-Bytes,18.25,USD,prod-us-east-1
+2026-02-07,RDS,InstanceUsage:db.r6g.large,70.53,USD,prod-us-east-1
+2026-02-07,S3,TimedStorage-ByteHrs,39.63,USD,prod-us-east-1
+2026-02-08,EC2,BoxUsage:m6i.large,104.38,USD,prod-us-east-1
+2026-02-08,Lambda,AWS-Lambda-GB-Second,11.55,USD,prod-us-east-1
+2026-02-08,NAT Gateway,NatGateway-Bytes,19.19,USD,prod-us-east-1
+2026-02-08,RDS,InstanceUsage:db.r6g.large,72.26,USD,prod-us-east-1
+2026-02-08,S3,TimedStorage-ByteHrs,39.60,USD,prod-us-east-1
+2026-02-09,EC2,BoxUsage:m6i.large,119.72,USD,prod-us-east-1
+2026-02-09,Lambda,AWS-Lambda-GB-Second,14.82,USD,prod-us-east-1
+2026-02-09,NAT Gateway,NatGateway-Bytes,25.10,USD,prod-us-east-1
+2026-02-09,RDS,InstanceUsage:db.r6g.large,76.02,USD,prod-us-east-1
+2026-02-09,S3,TimedStorage-ByteHrs,40.26,USD,prod-us-east-1
+2026-02-10,EC2,BoxUsage:m6i.large,121.12,USD,prod-us-east-1
+2026-02-10,Lambda,AWS-Lambda-GB-Second,15.39,USD,prod-us-east-1
+2026-02-10,NAT Gateway,NatGateway-Bytes,25.40,USD,prod-us-east-1
+2026-02-10,RDS,InstanceUsage:db.r6g.large,74.22,USD,prod-us-east-1
+2026-02-10,S3,TimedStorage-ByteHrs,39.71,USD,prod-us-east-1
+2026-02-11,EC2,BoxUsage:m6i.large,118.50,USD,prod-us-east-1
+2026-02-11,Lambda,AWS-Lambda-GB-Second,15.30,USD,prod-us-east-1
+2026-02-11,NAT Gateway,NatGateway-Bytes,24.79,USD,prod-us-east-1
+2026-02-11,RDS,InstanceUsage:db.r6g.large,77.92,USD,prod-us-east-1
+2026-02-11,S3,TimedStorage-ByteHrs,39.67,USD,prod-us-east-1
+2026-02-12,EC2,BoxUsage:m6i.large,116.48,USD,prod-us-east-1
+2026-02-12,Lambda,AWS-Lambda-GB-Second,15.46,USD,prod-us-east-1
+2026-02-12,NAT Gateway,NatGateway-Bytes,26.18,USD,prod-us-east-1
+2026-02-12,RDS,InstanceUsage:db.r6g.large,75.63,USD,prod-us-east-1
+2026-02-12,S3,TimedStorage-ByteHrs,40.33,USD,prod-us-east-1
+2026-02-13,EC2,BoxUsage:m6i.large,124.56,USD,prod-us-east-1
+2026-02-13,Lambda,AWS-Lambda-GB-Second,14.94,USD,prod-us-east-1
+2026-02-13,NAT Gateway,NatGateway-Bytes,23.81,USD,prod-us-east-1
+2026-02-13,RDS,InstanceUsage:db.r6g.large,74.33,USD,prod-us-east-1
+2026-02-13,S3,TimedStorage-ByteHrs,40.38,USD,prod-us-east-1
+2026-02-14,EC2,BoxUsage:m6i.large,98.07,USD,prod-us-east-1
+2026-02-14,Lambda,AWS-Lambda-GB-Second,11.27,USD,prod-us-east-1
+2026-02-14,NAT Gateway,NatGateway-Bytes,20.17,USD,prod-us-east-1
+2026-02-14,RDS,InstanceUsage:db.r6g.large,70.88,USD,prod-us-east-1
+2026-02-14,S3,TimedStorage-ByteHrs,40.29,USD,prod-us-east-1
+2026-02-15,EC2,BoxUsage:m6i.large,103.58,USD,prod-us-east-1
+2026-02-15,Lambda,AWS-Lambda-GB-Second,12.29,USD,prod-us-east-1
+2026-02-15,NAT Gateway,NatGateway-Bytes,20.41,USD,prod-us-east-1
+2026-02-15,RDS,InstanceUsage:db.r6g.large,70.53,USD,prod-us-east-1
+2026-02-15,S3,TimedStorage-ByteHrs,39.78,USD,prod-us-east-1
+2026-02-16,EC2,BoxUsage:m6i.large,117.34,USD,prod-us-east-1
+2026-02-16,Lambda,AWS-Lambda-GB-Second,15.57,USD,prod-us-east-1
+2026-02-16,NAT Gateway,NatGateway-Bytes,24.53,USD,prod-us-east-1
+2026-02-16,RDS,InstanceUsage:db.r6g.large,74.91,USD,prod-us-east-1
+2026-02-16,S3,TimedStorage-ByteHrs,40.30,USD,prod-us-east-1
+2026-02-17,EC2,BoxUsage:m6i.large,117.68,USD,prod-us-east-1
+2026-02-17,Lambda,AWS-Lambda-GB-Second,14.82,USD,prod-us-east-1
+2026-02-17,NAT Gateway,NatGateway-Bytes,23.47,USD,prod-us-east-1
+2026-02-17,RDS,InstanceUsage:db.r6g.large,73.65,USD,prod-us-east-1
+2026-02-17,S3,TimedStorage-ByteHrs,39.77,USD,prod-us-east-1
+2026-02-18,EC2,BoxUsage:m6i.large,121.33,USD,prod-us-east-1
+2026-02-18,Lambda,AWS-Lambda-GB-Second,15.72,USD,prod-us-east-1
+2026-02-18,NAT Gateway,NatGateway-Bytes,24.98,USD,prod-us-east-1
+2026-02-18,RDS,InstanceUsage:db.r6g.large,75.33,USD,prod-us-east-1
+2026-02-18,S3,TimedStorage-ByteHrs,40.07,USD,prod-us-east-1
+2026-02-19,EC2,BoxUsage:m6i.large,123.47,USD,prod-us-east-1
+2026-02-19,Lambda,AWS-Lambda-GB-Second,15.54,USD,prod-us-east-1
+2026-02-19,NAT Gateway,NatGateway-Bytes,25.23,USD,prod-us-east-1
+2026-02-19,RDS,InstanceUsage:db.r6g.large,73.74,USD,prod-us-east-1
+2026-02-19,S3,TimedStorage-ByteHrs,40.36,USD,prod-us-east-1
+2026-02-20,EC2,BoxUsage:m6i.large,121.22,USD,prod-us-east-1
+2026-02-20,Lambda,AWS-Lambda-GB-Second,15.74,USD,prod-us-east-1
+2026-02-20,NAT Gateway,NatGateway-Bytes,24.98,USD,prod-us-east-1
+2026-02-20,RDS,InstanceUsage:db.r6g.large,77.44,USD,prod-us-east-1
+2026-02-20,S3,TimedStorage-ByteHrs,39.86,USD,prod-us-east-1
+2026-02-21,EC2,BoxUsage:m6i.large,106.33,USD,prod-us-east-1
+2026-02-21,Lambda,AWS-Lambda-GB-Second,11.30,USD,prod-us-east-1
+2026-02-21,NAT Gateway,NatGateway-Bytes,19.66,USD,prod-us-east-1
+2026-02-21,RDS,InstanceUsage:db.r6g.large,69.91,USD,prod-us-east-1
+2026-02-21,S3,TimedStorage-ByteHrs,39.94,USD,prod-us-east-1
+2026-02-22,EC2,BoxUsage:m6i.large,105.87,USD,prod-us-east-1
+2026-02-22,Lambda,AWS-Lambda-GB-Second,11.62,USD,prod-us-east-1
+2026-02-22,NAT Gateway,NatGateway-Bytes,20.46,USD,prod-us-east-1
+2026-02-22,RDS,InstanceUsage:db.r6g.large,68.43,USD,prod-us-east-1
+2026-02-22,S3,TimedStorage-ByteHrs,40.28,USD,prod-us-east-1
+2026-02-23,EC2,BoxUsage:m6i.large,121.78,USD,prod-us-east-1
+2026-02-23,Lambda,AWS-Lambda-GB-Second,14.67,USD,prod-us-east-1
+2026-02-23,NAT Gateway,NatGateway-Bytes,24.48,USD,prod-us-east-1
+2026-02-23,RDS,InstanceUsage:db.r6g.large,75.00,USD,prod-us-east-1
+2026-02-23,S3,TimedStorage-ByteHrs,40.69,USD,prod-us-east-1
+2026-02-24,EC2,BoxUsage:m6i.large,116.62,USD,prod-us-east-1
+2026-02-24,Lambda,AWS-Lambda-GB-Second,14.74,USD,prod-us-east-1
+2026-02-24,NAT Gateway,NatGateway-Bytes,26.13,USD,prod-us-east-1
+2026-02-24,RDS,InstanceUsage:db.r6g.large,74.44,USD,prod-us-east-1
+2026-02-24,S3,TimedStorage-ByteHrs,39.85,USD,prod-us-east-1
+2026-02-25,EC2,BoxUsage:m6i.large,120.31,USD,prod-us-east-1
+2026-02-25,Lambda,AWS-Lambda-GB-Second,14.26,USD,prod-us-east-1
+2026-02-25,NAT Gateway,NatGateway-Bytes,25.18,USD,prod-us-east-1
+2026-02-25,RDS,InstanceUsage:db.r6g.large,73.49,USD,prod-us-east-1
+2026-02-25,S3,TimedStorage-ByteHrs,40.35,USD,prod-us-east-1
+2026-02-26,EC2,BoxUsage:m6i.large,120.01,USD,prod-us-east-1
+2026-02-26,Lambda,AWS-Lambda-GB-Second,16.37,USD,prod-us-east-1
+2026-02-26,NAT Gateway,NatGateway-Bytes,25.23,USD,prod-us-east-1
+2026-02-26,RDS,InstanceUsage:db.r6g.large,76.71,USD,prod-us-east-1
+2026-02-26,S3,TimedStorage-ByteHrs,39.48,USD,prod-us-east-1
+2026-02-27,EC2,BoxUsage:m6i.large,119.61,USD,prod-us-east-1
+2026-02-27,Lambda,AWS-Lambda-GB-Second,15.19,USD,prod-us-east-1
+2026-02-27,NAT Gateway,NatGateway-Bytes,26.45,USD,prod-us-east-1
+2026-02-27,RDS,InstanceUsage:db.r6g.large,72.90,USD,prod-us-east-1
+2026-02-27,S3,TimedStorage-ByteHrs,40.40,USD,prod-us-east-1
+2026-02-28,EC2,BoxUsage:m6i.large,103.61,USD,prod-us-east-1
+2026-02-28,Lambda,AWS-Lambda-GB-Second,11.94,USD,prod-us-east-1
+2026-02-28,NAT Gateway,NatGateway-Bytes,20.47,USD,prod-us-east-1
+2026-02-28,RDS,InstanceUsage:db.r6g.large,71.31,USD,prod-us-east-1
+2026-02-28,S3,TimedStorage-ByteHrs,39.79,USD,prod-us-east-1
+2026-03-01,EC2,BoxUsage:m6i.large,98.60,USD,prod-us-east-1
+2026-03-01,Lambda,AWS-Lambda-GB-Second,11.34,USD,prod-us-east-1
+2026-03-01,NAT Gateway,NatGateway-Bytes,19.87,USD,prod-us-east-1
+2026-03-01,RDS,InstanceUsage:db.r6g.large,73.65,USD,prod-us-east-1
+2026-03-01,S3,TimedStorage-ByteHrs,39.76,USD,prod-us-east-1
+2026-03-02,EC2,BoxUsage:m6i.large,121.03,USD,prod-us-east-1
+2026-03-02,Lambda,AWS-Lambda-GB-Second,14.06,USD,prod-us-east-1
+2026-03-02,NAT Gateway,NatGateway-Bytes,24.67,USD,prod-us-east-1
+2026-03-02,RDS,InstanceUsage:db.r6g.large,75.33,USD,prod-us-east-1
+2026-03-02,S3,TimedStorage-ByteHrs,40.33,USD,prod-us-east-1
+2026-03-03,EC2,BoxUsage:m6i.large,124.63,USD,prod-us-east-1
+2026-03-03,Lambda,AWS-Lambda-GB-Second,14.97,USD,prod-us-east-1
+2026-03-03,NAT Gateway,NatGateway-Bytes,24.07,USD,prod-us-east-1
+2026-03-03,RDS,InstanceUsage:db.r6g.large,75.57,USD,prod-us-east-1
+2026-03-03,S3,TimedStorage-ByteHrs,40.21,USD,prod-us-east-1
+2026-03-04,EC2,BoxUsage:m6i.large,121.57,USD,prod-us-east-1
+2026-03-04,Lambda,AWS-Lambda-GB-Second,14.58,USD,prod-us-east-1
+2026-03-04,NAT Gateway,NatGateway-Bytes,25.94,USD,prod-us-east-1
+2026-03-04,RDS,InstanceUsage:db.r6g.large,75.11,USD,prod-us-east-1
+2026-03-04,S3,TimedStorage-ByteHrs,40.28,USD,prod-us-east-1
+2026-03-05,EC2,BoxUsage:m6i.large,124.08,USD,prod-us-east-1
+2026-03-05,Lambda,AWS-Lambda-GB-Second,15.37,USD,prod-us-east-1
+2026-03-05,NAT Gateway,NatGateway-Bytes,25.24,USD,prod-us-east-1
+2026-03-05,RDS,InstanceUsage:db.r6g.large,77.69,USD,prod-us-east-1
+2026-03-05,S3,TimedStorage-ByteHrs,40.10,USD,prod-us-east-1
+2026-03-06,EC2,BoxUsage:m6i.large,119.05,USD,prod-us-east-1
+2026-03-06,Lambda,AWS-Lambda-GB-Second,15.07,USD,prod-us-east-1
+2026-03-06,NAT Gateway,NatGateway-Bytes,26.24,USD,prod-us-east-1
+2026-03-06,RDS,InstanceUsage:db.r6g.large,75.15,USD,prod-us-east-1
+2026-03-06,S3,TimedStorage-ByteHrs,40.21,USD,prod-us-east-1
+2026-03-07,EC2,BoxUsage:m6i.large,105.25,USD,prod-us-east-1
+2026-03-07,Lambda,AWS-Lambda-GB-Second,11.02,USD,prod-us-east-1
+2026-03-07,NAT Gateway,NatGateway-Bytes,18.85,USD,prod-us-east-1
+2026-03-07,RDS,InstanceUsage:db.r6g.large,71.61,USD,prod-us-east-1
+2026-03-07,S3,TimedStorage-ByteHrs,40.09,USD,prod-us-east-1
+2026-03-08,EC2,BoxUsage:m6i.large,100.35,USD,prod-us-east-1
+2026-03-08,Lambda,AWS-Lambda-GB-Second,11.64,USD,prod-us-east-1
+2026-03-08,NAT Gateway,NatGateway-Bytes,20.41,USD,prod-us-east-1
+2026-03-08,RDS,InstanceUsage:db.r6g.large,70.07,USD,prod-us-east-1
+2026-03-08,S3,TimedStorage-ByteHrs,40.21,USD,prod-us-east-1
+2026-03-09,EC2,BoxUsage:m6i.large,119.37,USD,prod-us-east-1
+2026-03-09,Lambda,AWS-Lambda-GB-Second,14.11,USD,prod-us-east-1
+2026-03-09,NAT Gateway,NatGateway-Bytes,25.38,USD,prod-us-east-1
+2026-03-09,RDS,InstanceUsage:db.r6g.large,74.94,USD,prod-us-east-1
+2026-03-09,S3,TimedStorage-ByteHrs,39.70,USD,prod-us-east-1
+2026-03-10,EC2,BoxUsage:m6i.large,121.67,USD,prod-us-east-1
+2026-03-10,Lambda,AWS-Lambda-GB-Second,15.29,USD,prod-us-east-1
+2026-03-10,NAT Gateway,NatGateway-Bytes,24.52,USD,prod-us-east-1
+2026-03-10,RDS,InstanceUsage:db.r6g.large,75.50,USD,prod-us-east-1
+2026-03-10,S3,TimedStorage-ByteHrs,40.41,USD,prod-us-east-1
+2026-03-11,EC2,BoxUsage:m6i.large,217.78,USD,prod-us-east-1
+2026-03-11,Lambda,AWS-Lambda-GB-Second,15.23,USD,prod-us-east-1
+2026-03-11,NAT Gateway,NatGateway-Bytes,25.00,USD,prod-us-east-1
+2026-03-11,RDS,InstanceUsage:db.r6g.large,143.99,USD,prod-us-east-1
+2026-03-11,S3,TimedStorage-ByteHrs,39.26,USD,prod-us-east-1
+2026-03-12,EC2,BoxUsage:m6i.large,226.12,USD,prod-us-east-1
+2026-03-12,Lambda,AWS-Lambda-GB-Second,14.82,USD,prod-us-east-1
+2026-03-12,NAT Gateway,NatGateway-Bytes,24.92,USD,prod-us-east-1
+2026-03-12,RDS,InstanceUsage:db.r6g.large,143.15,USD,prod-us-east-1
+2026-03-12,S3,TimedStorage-ByteHrs,40.00,USD,prod-us-east-1
+2026-03-13,EC2,BoxUsage:m6i.large,235.27,USD,prod-us-east-1
+2026-03-13,Lambda,AWS-Lambda-GB-Second,14.73,USD,prod-us-east-1
+2026-03-13,NAT Gateway,NatGateway-Bytes,25.29,USD,prod-us-east-1
+2026-03-13,RDS,InstanceUsage:db.r6g.large,137.61,USD,prod-us-east-1
+2026-03-13,S3,TimedStorage-ByteHrs,39.72,USD,prod-us-east-1
+2026-03-14,EC2,BoxUsage:m6i.large,102.17,USD,prod-us-east-1
+2026-03-14,Lambda,AWS-Lambda-GB-Second,11.12,USD,prod-us-east-1
+2026-03-14,NAT Gateway,NatGateway-Bytes,20.13,USD,prod-us-east-1
+2026-03-14,RDS,InstanceUsage:db.r6g.large,68.75,USD,prod-us-east-1
+2026-03-14,S3,TimedStorage-ByteHrs,40.80,USD,prod-us-east-1
+2026-03-15,EC2,BoxUsage:m6i.large,101.55,USD,prod-us-east-1
+2026-03-15,Lambda,AWS-Lambda-GB-Second,12.03,USD,prod-us-east-1
+2026-03-15,NAT Gateway,NatGateway-Bytes,19.33,USD,prod-us-east-1
+2026-03-15,RDS,InstanceUsage:db.r6g.large,71.60,USD,prod-us-east-1
+2026-03-15,S3,TimedStorage-ByteHrs,41.20,USD,prod-us-east-1
+2026-03-16,EC2,BoxUsage:m6i.large,117.22,USD,prod-us-east-1
+2026-03-16,Lambda,AWS-Lambda-GB-Second,14.10,USD,prod-us-east-1
+2026-03-16,NAT Gateway,NatGateway-Bytes,24.54,USD,prod-us-east-1
+2026-03-16,RDS,InstanceUsage:db.r6g.large,75.59,USD,prod-us-east-1
+2026-03-16,S3,TimedStorage-ByteHrs,40.28,USD,prod-us-east-1
+2026-03-17,EC2,BoxUsage:m6i.large,124.13,USD,prod-us-east-1
+2026-03-17,Lambda,AWS-Lambda-GB-Second,14.85,USD,prod-us-east-1
+2026-03-17,NAT Gateway,NatGateway-Bytes,23.66,USD,prod-us-east-1
+2026-03-17,RDS,InstanceUsage:db.r6g.large,74.46,USD,prod-us-east-1
+2026-03-17,S3,TimedStorage-ByteHrs,40.50,USD,prod-us-east-1
+2026-03-18,EC2,BoxUsage:m6i.large,121.49,USD,prod-us-east-1
+2026-03-18,Lambda,AWS-Lambda-GB-Second,13.83,USD,prod-us-east-1
+2026-03-18,NAT Gateway,NatGateway-Bytes,24.97,USD,prod-us-east-1
+2026-03-18,RDS,InstanceUsage:db.r6g.large,76.75,USD,prod-us-east-1
+2026-03-18,S3,TimedStorage-ByteHrs,40.85,USD,prod-us-east-1
+2026-03-19,EC2,BoxUsage:m6i.large,121.80,USD,prod-us-east-1
+2026-03-19,Lambda,AWS-Lambda-GB-Second,15.19,USD,prod-us-east-1
+2026-03-19,NAT Gateway,NatGateway-Bytes,23.97,USD,prod-us-east-1
+2026-03-19,RDS,InstanceUsage:db.r6g.large,73.95,USD,prod-us-east-1
+2026-03-19,S3,TimedStorage-ByteHrs,40.02,USD,prod-us-east-1
+2026-03-20,EC2,BoxUsage:m6i.large,121.61,USD,prod-us-east-1
+2026-03-20,Lambda,AWS-Lambda-GB-Second,15.35,USD,prod-us-east-1
+2026-03-20,NAT Gateway,NatGateway-Bytes,24.60,USD,prod-us-east-1
+2026-03-20,RDS,InstanceUsage:db.r6g.large,73.56,USD,prod-us-east-1
+2026-03-20,S3,TimedStorage-ByteHrs,39.69,USD,prod-us-east-1
+2026-03-21,EC2,BoxUsage:m6i.large,98.85,USD,prod-us-east-1
+2026-03-21,Lambda,AWS-Lambda-GB-Second,11.54,USD,prod-us-east-1
+2026-03-21,NAT Gateway,NatGateway-Bytes,18.46,USD,prod-us-east-1
+2026-03-21,RDS,InstanceUsage:db.r6g.large,70.85,USD,prod-us-east-1
+2026-03-21,S3,TimedStorage-ByteHrs,40.18,USD,prod-us-east-1
+2026-03-22,EC2,BoxUsage:m6i.large,106.14,USD,prod-us-east-1
+2026-03-22,Lambda,AWS-Lambda-GB-Second,11.28,USD,prod-us-east-1
+2026-03-22,NAT Gateway,NatGateway-Bytes,20.67,USD,prod-us-east-1
+2026-03-22,RDS,InstanceUsage:db.r6g.large,70.78,USD,prod-us-east-1
+2026-03-22,S3,TimedStorage-ByteHrs,39.70,USD,prod-us-east-1
+2026-03-23,EC2,BoxUsage:m6i.large,117.84,USD,prod-us-east-1
+2026-03-23,Lambda,AWS-Lambda-GB-Second,15.92,USD,prod-us-east-1
+2026-03-23,NAT Gateway,NatGateway-Bytes,25.83,USD,prod-us-east-1
+2026-03-23,RDS,InstanceUsage:db.r6g.large,75.61,USD,prod-us-east-1
+2026-03-23,S3,TimedStorage-ByteHrs,41.20,USD,prod-us-east-1
+2026-03-24,EC2,BoxUsage:m6i.large,119.90,USD,prod-us-east-1
+2026-03-24,Lambda,AWS-Lambda-GB-Second,15.37,USD,prod-us-east-1
+2026-03-24,NAT Gateway,NatGateway-Bytes,25.26,USD,prod-us-east-1
+2026-03-24,RDS,InstanceUsage:db.r6g.large,74.72,USD,prod-us-east-1
+2026-03-24,S3,TimedStorage-ByteHrs,40.93,USD,prod-us-east-1
+2026-03-25,EC2,BoxUsage:m6i.large,124.82,USD,prod-us-east-1
+2026-03-25,Lambda,AWS-Lambda-GB-Second,14.16,USD,prod-us-east-1
+2026-03-25,NAT Gateway,NatGateway-Bytes,24.67,USD,prod-us-east-1
+2026-03-25,RDS,InstanceUsage:db.r6g.large,75.54,USD,prod-us-east-1
+2026-03-25,S3,TimedStorage-ByteHrs,40.31,USD,prod-us-east-1
+2026-03-26,EC2,BoxUsage:m6i.large,115.68,USD,prod-us-east-1
+2026-03-26,Lambda,AWS-Lambda-GB-Second,13.65,USD,prod-us-east-1
+2026-03-26,NAT Gateway,NatGateway-Bytes,23.41,USD,prod-us-east-1
+2026-03-26,RDS,InstanceUsage:db.r6g.large,74.91,USD,prod-us-east-1
+2026-03-26,S3,TimedStorage-ByteHrs,39.96,USD,prod-us-east-1
+2026-03-27,EC2,BoxUsage:m6i.large,121.10,USD,prod-us-east-1
+2026-03-27,Lambda,AWS-Lambda-GB-Second,14.54,USD,prod-us-east-1
+2026-03-27,NAT Gateway,NatGateway-Bytes,23.98,USD,prod-us-east-1
+2026-03-27,RDS,InstanceUsage:db.r6g.large,72.47,USD,prod-us-east-1
+2026-03-27,S3,TimedStorage-ByteHrs,40.13,USD,prod-us-east-1
+2026-03-28,EC2,BoxUsage:m6i.large,103.01,USD,prod-us-east-1
+2026-03-28,Lambda,AWS-Lambda-GB-Second,11.70,USD,prod-us-east-1
+2026-03-28,NAT Gateway,NatGateway-Bytes,20.53,USD,prod-us-east-1
+2026-03-28,RDS,InstanceUsage:db.r6g.large,71.02,USD,prod-us-east-1
+2026-03-28,S3,TimedStorage-ByteHrs,40.54,USD,prod-us-east-1
+2026-03-29,EC2,BoxUsage:m6i.large,101.63,USD,prod-us-east-1
+2026-03-29,Lambda,AWS-Lambda-GB-Second,10.95,USD,prod-us-east-1
+2026-03-29,NAT Gateway,NatGateway-Bytes,19.65,USD,prod-us-east-1
+2026-03-29,RDS,InstanceUsage:db.r6g.large,70.56,USD,prod-us-east-1
+2026-03-29,S3,TimedStorage-ByteHrs,39.13,USD,prod-us-east-1
+2026-03-30,EC2,BoxUsage:m6i.large,120.50,USD,prod-us-east-1
+2026-03-30,Lambda,AWS-Lambda-GB-Second,15.15,USD,prod-us-east-1
+2026-03-30,NAT Gateway,NatGateway-Bytes,24.70,USD,prod-us-east-1
+2026-03-30,RDS,InstanceUsage:db.r6g.large,74.11,USD,prod-us-east-1
+2026-03-30,S3,TimedStorage-ByteHrs,40.15,USD,prod-us-east-1
+2026-03-31,EC2,BoxUsage:m6i.large,125.49,USD,prod-us-east-1
+2026-03-31,Lambda,AWS-Lambda-GB-Second,15.02,USD,prod-us-east-1
+2026-03-31,NAT Gateway,NatGateway-Bytes,24.58,USD,prod-us-east-1
+2026-03-31,RDS,InstanceUsage:db.r6g.large,74.26,USD,prod-us-east-1
+2026-03-31,S3,TimedStorage-ByteHrs,39.97,USD,prod-us-east-1
+2026-04-01,EC2,BoxUsage:m6i.large,115.95,USD,prod-us-east-1
+2026-04-01,Lambda,AWS-Lambda-GB-Second,14.92,USD,prod-us-east-1
+2026-04-01,NAT Gateway,NatGateway-Bytes,25.05,USD,prod-us-east-1
+2026-04-01,RDS,InstanceUsage:db.r6g.large,77.31,USD,prod-us-east-1
+2026-04-01,S3,TimedStorage-ByteHrs,40.38,USD,prod-us-east-1

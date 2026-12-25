@@ -1,206 +1,160 @@
+"""Deterministic AWS billing CSV generator for Week 2 (clean + SCN-01..SCN-05)."""
+
+from __future__ import annotations
+
 import csv
 import random
-from pathlib import Path
 from datetime import date, timedelta
+from pathlib import Path
 
+REPO_ROOT = Path(__file__).resolve().parent.parent
+START_DATE = date(2026, 2, 1)
+NUM_DAYS = 60  # 2026-02-01 through 2026-04-01 inclusive (2026 is not a leap year)
+SEED = 42
+CURRENCY = "USD"
+ENV_TAG = "prod-us-east-1"
 
-# Default simulation settings
-DEFAULT_START_DATE = "2026-02-01"
-DEFAULT_NUM_DAYS = 60
-DEFAULT_SEED = 42
-DEFAULT_ENV_TAG = "prod-us-east-1"
-DEFAULT_CURRENCY = "USD"
+FIELDNAMES = [
+    "date",
+    "service",
+    "usage_type",
+    "daily_cost_usd",
+    "currency",
+    "env_tag",
+]
 
+# service -> (usage_type, weekday_mean, weekend_multiplier, noise_half_range)
+SERVICE_CONFIG: dict[str, tuple[str, float, float, float]] = {
+    "EC2": ("BoxUsage:m6i.large", 120.0, 0.85, 0.08),
+    "Lambda": ("AWS-Lambda-GB-Second", 15.0, 0.75, 0.12),
+    "NAT Gateway": ("NatGateway-Bytes", 25.0, 0.80, 0.10),
+    "RDS": ("InstanceUsage:db.r6g.large", 75.0, 0.95, 0.05),
+    "S3": ("TimedStorage-ByteHrs", 40.0, 1.00, 0.03),
+}
 
-# Service cost configuration
-SERVICE_CONFIG = {
-    "EC2": {
-        "usage_type": "BoxUsage:m6i.large",
-        "weekday_mean": 120.00,
-        "weekend_multiplier": 0.85,
-        "noise": 0.08,
+SCENARIOS: dict[str, dict | None] = {
+    "clean": None,
+    "scn_01": {
+        # Autoscaling cap left at 8: EC2 near $310/day (overrides weekend reduction)
+        "type": "fixed",
+        "services": ("EC2",),
+        "start": date(2026, 2, 18),
+        "end": date(2026, 2, 22),
+        "target_cost": 310.0,
     },
-    "RDS": {
-        "usage_type": "InstanceUsage:db.r6g.large",
-        "weekday_mean": 75.00,
-        "weekend_multiplier": 0.95,
-        "noise": 0.05,
+    "scn_02": {
+        # Forgotten GPU instance: EC2 near $460/day (overrides weekend reduction)
+        "type": "fixed",
+        "services": ("EC2",),
+        "start": date(2026, 2, 25),
+        "end": date(2026, 3, 2),
+        "target_cost": 460.0,
     },
-    "S3": {
-        "usage_type": "TimedStorage-ByteHrs",
-        "weekday_mean": 40.00,
-        "weekend_multiplier": 1.00,
-        "noise": 0.03,
+    "scn_03": {
+        # Image-pull transfer surge: NAT Gateway near $190/day (overrides weekend reduction)
+        "type": "fixed",
+        "services": ("NAT Gateway",),
+        "start": date(2026, 3, 3),
+        "end": date(2026, 3, 5),
+        "target_cost": 190.0,
     },
-    "NAT Gateway": {
-        "usage_type": "NatGateway-Bytes",
-        "weekday_mean": 25.00,
-        "weekend_multiplier": 0.80,
-        "noise": 0.10,
+    "scn_04": {
+        # Lifecycle policy removed: S3 increases ~$12/day from its baseline
+        "type": "ramp",
+        "services": ("S3",),
+        "start": date(2026, 3, 7),
+        "end": date(2026, 3, 14),
+        "daily_increment": 12.0,
     },
-    "Lambda": {
-        "usage_type": "AWS-Lambda-GB-Second",
-        "weekday_mean": 15.00,
-        "weekend_multiplier": 0.75,
-        "noise": 0.12,
+    "scn_05": {
+        # Legitimate launch surge: EC2 and RDS both increase 85%
+        "type": "multiplier",
+        "services": ("EC2", "RDS"),
+        "start": date(2026, 3, 11),
+        "end": date(2026, 3, 13),
+        "multiplier": 1.85,
     },
 }
 
-def generate_dates(start_date: str, num_days: int) -> list[date]:
-    """Generate consecutive calendar dates."""
-    first_day = date.fromisoformat(start_date)
 
-    return [
-        first_day + timedelta(days=day)
-        for day in range(num_days)
-    ]
+def generate_billing_rows(scenario_name: str, seed: int = SEED) -> list[dict]:
+    """Generate 300 deterministic billing rows sorted ascending by (date, service)."""
+    if scenario_name not in SCENARIOS:
+        raise ValueError(f"Unknown scenario: {scenario_name}")
 
-
-def calculate_daily_cost(
-    service_config: dict,
-    current_date: date,
-    rng: random.Random,
-) -> float:
-    """Calculate a service's daily cost with weekend adjustment and noise."""
-
-    baseline = service_config["weekday_mean"]
-
-    # Saturday = 5, Sunday = 6
-    if current_date.weekday() >= 5:
-        baseline *= service_config["weekend_multiplier"]
-
-    noise = service_config["noise"]
-
-    # Apply random variation around the baseline.
-    variation = rng.uniform(1 - noise, 1 + noise)
-
-    daily_cost = baseline * variation
-
-    return round(daily_cost, 2)
-
-
-def apply_scenario_adjustment(
-    daily_cost: float,
-    service: str,
-    current_date: date,
-    scenario_id: str,
-) -> float:
-    if scenario_id == "SCN-01":
-        spike_start = date(2026, 2, 18)
-        spike_end = date(2026, 2, 22)
-
-        if service == "EC2" and spike_start <= current_date <= spike_end:
-            weekend_multiplier = SERVICE_CONFIG["EC2"]["weekend_multiplier"]
-
-            if current_date.weekday() >= 5:
-                daily_cost *= 310 / (120 * weekend_multiplier)
-            else:
-                daily_cost *= 310 / 120
-
-    return round(daily_cost, 2)
-
-
-def validate_generator_inputs(
-    scenario_id: str,
-    start_date: str,
-    num_days: int,
-    seed: int,
-) -> None:
-    """Validate inputs before generating billing records."""
-
-    if scenario_id != "SCN-01":
-        raise ValueError(
-            f"Unsupported scenario: {scenario_id}. "
-            "Currently supported: SCN-01"
-        )
-
-    try:
-        date.fromisoformat(start_date)
-    except ValueError as exc:
-        raise ValueError(
-            "start_date must use YYYY-MM-DD format"
-        ) from exc
-
-    if num_days <= 0:
-        raise ValueError("num_days must be greater than zero")
-
-    if type(seed) is not int:
-        raise TypeError("seed must be an integer")
-
-def generate_billing_data(
-    scenario_id: str = "SCN-01",
-    start_date: str = DEFAULT_START_DATE,
-    num_days: int = DEFAULT_NUM_DAYS,
-    seed: int = DEFAULT_SEED,
-    output_path: str = "data/billing.csv",
-) -> list[dict]:
-    """Generate deterministic synthetic billing data."""
-    validate_generator_inputs(scenario_id, start_date, num_days, seed)
     rng = random.Random(seed)
-    dates = generate_dates(start_date, num_days)
+    cfg = SCENARIOS[scenario_name]
+    rows: list[dict] = []
 
-    records = []
+    for day_offset in range(NUM_DAYS):
+        current_date = START_DATE + timedelta(days=day_offset)
+        is_weekend = current_date.weekday() >= 5
 
-    for current_date in dates:
-        for service, config in SERVICE_CONFIG.items():
+        for service in sorted(SERVICE_CONFIG.keys()):
+            usage_type, weekday_mean, weekend_mult, noise_range = SERVICE_CONFIG[service]
+            # 3-sigma Gaussian clamped to +/-noise_range keeps values inside Scenario Bible
+            # bounds and avoids the uniform-draw Lambda false spike (z=3.04) on seed=42.
+            noise = max(-noise_range, min(noise_range, rng.gauss(0.0, noise_range / 3.0)))
+            baseline = weekday_mean * (weekend_mult if is_weekend else 1.0)
 
-            # Calculate normal daily cost.
-            daily_cost = calculate_daily_cost(
-                config,
-                current_date,
-                rng,
+            in_incident = (
+                cfg is not None
+                and cfg["start"] <= current_date <= cfg["end"]
+                and service in cfg["services"]
             )
 
-            # Apply the selected scenario.
-            daily_cost = apply_scenario_adjustment(
-                daily_cost,
-                service,
-                current_date,
-                scenario_id,
+            if in_incident:
+                scn_type = cfg["type"]
+                if scn_type == "fixed":
+                    # Fixed-value incident targets override weekend reduction
+                    cost = cfg["target_cost"] * (1.0 + noise)
+                elif scn_type == "ramp":
+                    days_in = (current_date - cfg["start"]).days + 1
+                    cost = (baseline + cfg["daily_increment"] * days_in) * (1.0 + noise)
+                elif scn_type == "multiplier":
+                    cost = baseline * cfg["multiplier"] * (1.0 + noise)
+                else:
+                    raise ValueError(f"Unsupported scenario type: {scn_type}")
+            else:
+                cost = baseline * (1.0 + noise)
+
+            rows.append(
+                {
+                    "date": current_date.isoformat(),
+                    "service": service,
+                    "usage_type": usage_type,
+                    "daily_cost_usd": max(0.0, round(cost, 2)),
+                    "currency": CURRENCY,
+                    "env_tag": ENV_TAG,
+                }
             )
 
-            # Build one billing record.
-            record = {
-                "date": current_date.isoformat(),
-                "service": service,
-                "usage_type": config["usage_type"],
-                "daily_cost_usd": daily_cost,
-                "currency": DEFAULT_CURRENCY,
-                "env_tag": DEFAULT_ENV_TAG,
-            }
+    return rows
 
-            records.append(record)
 
-    # Sort by date, then service as required by the data contract.
-    records.sort(key=lambda row: (row["date"], row["service"]))
-
-    # Write records to CSV.
-    fieldnames = [
-        "date",
-        "service",
-        "usage_type",
-        "daily_cost_usd",
-        "currency",
-        "env_tag",
-    ]
-
-    output_file = Path(output_path)
-    output_file.parent.mkdir(parents=True, exist_ok=True)
-
-    with output_file.open("w", newline="", encoding="utf-8") as csvfile:
-        writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
+def write_csv(rows: list[dict], out_path: Path) -> None:
+    """Write rows in UTF-8 with two-decimal cost formatting and clean newlines."""
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    with out_path.open("w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=FIELDNAMES)
         writer.writeheader()
-        writer.writerows(records)
+        for row in rows:
+            writer.writerow(
+                {
+                    **row,
+                    "daily_cost_usd": f"{row['daily_cost_usd']:.2f}",
+                }
+            )
 
-    return records
+
+def generate_all(output_dir: Path = REPO_ROOT / "data", seed: int = SEED) -> None:
+    """Generate billing_clean.csv and billing_scn_01.csv through billing_scn_05.csv."""
+    for name in SCENARIOS:
+        rows = generate_billing_rows(name, seed=seed)
+        out_path = output_dir / f"billing_{name}.csv"
+        write_csv(rows, out_path)
+        print(f"Wrote {out_path} ({len(rows)} rows)")
+
 
 if __name__ == "__main__":
-    generated_records = generate_billing_data()
-
-    print("Billing data generated successfully!")
-    print(f"Total records: {len(generated_records)}")
-    print(f"Output file: data/billing.csv")
-    print("\nFirst 5 records:")
-
-    for record in generated_records[:5]:
-        print(record)
+    generate_all()
